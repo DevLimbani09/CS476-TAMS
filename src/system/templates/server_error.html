@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,17 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="TAMS, Time Approval Management System.">
     <title>500 Server Error | TAMS</title>
-    <link rel="stylesheet" href="../static/system/server_error/styles.css">
+    <link rel="stylesheet" href="{% static 'system/server_error/styles.css' %}">
     <!-- Django later: wire the 500 error handler; do not expose private exception details. -->
 </head>
 <body class="TAMS-app page-server-error" data-page="server_error">
     <!-- Public-friendly page: do not assume the visitor is authenticated. -->
     <div class="TAMS-layout TAMS-layout--system">
         <header class="TAMS-header TAMS-header--system">
-            <a class="TAMS-header__brand" href="../authentication/login.html">TAMS</a>
+            <a class="TAMS-header__brand" href="../authentication/login.html">TAMS
             <span class="TAMS-header__app-name">Time Approval Management System</span>
         </header>
         <main class="TAMS-main TAMS-main--system" id="main-content">
+{% if error %}<div class="TAMS-alert TAMS-alert--error" role="alert">{{ error }}</div>{% endif %}
+{% if messages %}{% for message in messages %}<div class="TAMS-alert" role="status">{{ message }}</div>{% endfor %}{% endif %}
+
             <section class="TAMS-card server-error__panel" aria-labelledby="server-error-title">
                 <p class="server-error__status-code">500</p>
                 <h1 id="server-error-title">Server Error</h1>

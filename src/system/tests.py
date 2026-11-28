@@ -1,3 +1,1 @@
-from django.test import TestCase
-
-# Create your tests here.
+"""Integration tests require a disposable database matching the supplied Supabase schema."""
