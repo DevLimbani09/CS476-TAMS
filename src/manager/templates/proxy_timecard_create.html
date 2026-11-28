@@ -1,0 +1,181 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TAMS manager proxy timecard creation">
+  <title>Create Proxy Timecard | TAMS</title>
+  <link rel="stylesheet" href="{% static 'css/proxy_timecard_create/styles.css' %}">
+</head>
+<body class="TAMS-app page-proxy-timecard-create">
+  <aside class="TAMS-sidebar" aria-label="Main navigation">
+    <div class="TAMS-sidebar__brand">TAMS</div>
+    <nav class="TAMS-sidebar__nav" aria-label="Primary">
+      <ul class="TAMS-sidebar__list">
+        <li><a class="TAMS-sidebar__link" href="{% url 'manager:manager_dashboard' %}">Dashboard</a></li>
+        <li><a class="TAMS-sidebar__link" href="{% url 'shared:notifications' %}">Notifications</a></li>
+        <li><a class="TAMS-sidebar__link" href="{% url 'shared:profile' %}">My Profile</a></li>
+        <li><a class="TAMS-sidebar__link" href="{% url 'shared:settings' %}">Settings</a></li>
+        <li><a class="TAMS-sidebar__link" href="{% url 'shared:help_support' %}">Help &amp; Support</a></li>
+      </ul>
+      <p class="TAMS-sidebar__section-title">Manager Tools</p>
+      <ul class="TAMS-sidebar__list">
+        <li><a class="TAMS-sidebar__link" href="{% url 'manager:pending_timecards' %}">Pending Timecards</a></li>
+        <li><a class="TAMS-sidebar__link" href="{% url 'manager:pending_time_entries' %}">Pending Time Entries</a></li>
+        <li><a class="TAMS-sidebar__link" href="{% url 'manager:pending_leave_requests' %}">Pending Leave Requests</a></li>
+        <li><a class="TAMS-sidebar__link" href="{% url 'manager:assigned_employees' %}">Assigned Employees</a></li>
+        <li><a class="TAMS-sidebar__link" href="{% url 'manager:reports' %}">Team Reports</a></li>
+        <li><a class="TAMS-sidebar__link" href="{% url 'manager:delegation_management' %}">Delegations</a></li>
+        <li><a class="TAMS-sidebar__link" href="{% url 'manager:proxy_timecard_create' %}" aria-current="page">Create Proxy Timecard</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="TAMS-layout">
+    <header class="TAMS-header">
+      <span class="TAMS-header__page-name">Manager / Create Proxy Timecard</span>
+      <div class="TAMS-header__actions">
+        <a class="TAMS-header__notification-link" href="{% url 'shared:notifications' %}">Notifications</a>
+        <a class="TAMS-header__profile-link" href="{% url 'shared:profile' %}">Profile</a>
+      </div>
+    </header>
+
+    <main class="TAMS-main" id="main-content">
+      <div class="proxy-heading">
+        <div>
+          <p class="proxy-eyebrow">MANAGER TOOLS</p>
+          <h1>Create Proxy Timecard</h1>
+          <p>Record weekly working hours on behalf of an assigned employee.</p>
+        </div>
+        <a class="TAMS-button TAMS-button--secondary" href="{% url 'manager:pending_timecards' %}">Back to Timecards</a>
+      </div>
+
+      {% if error %}<div class="TAMS-alert TAMS-alert--error" role="alert">{{ error }}</div>{% endif %}
+      {% if messages %}{% for message in messages %}
+        <div class="TAMS-alert" role="status">{{ message }}</div>
+      {% endfor %}{% endif %}
+
+      <div class="proxy-steps" aria-label="Timecard creation steps">
+        <div class="proxy-step"><span class="proxy-step__number">1</span><span>Employee &amp; period</span></div>
+        <div class="proxy-step {% if timecard_loaded %}is-ready{% endif %}"><span class="proxy-step__number">2</span><span>Weekly hours</span></div>
+        <div class="proxy-step {% if timecard_loaded %}is-ready{% endif %}"><span class="proxy-step__number">3</span><span>Submission</span></div>
+      </div>
+
+      <section class="TAMS-card proxy-card" aria-labelledby="proxy-period-title">
+        <div class="proxy-card__heading">
+          <div class="proxy-card__icon" aria-hidden="true">01</div>
+          <div><h2 id="proxy-period-title">Employee &amp; Pay Period</h2><p>Choose an employee and the first date of the seven-day timecard.</p></div>
+        </div>
+        <form class="proxy-form" method="get" action="{% url 'manager:proxy_timecard_create' %}">
+          <div class="proxy-fields">
+            <div class="TAMS-form__field proxy-field--employee">
+              <label for="proxy-employee">Assigned employee <span aria-hidden="true">*</span></label>
+              <select id="proxy-employee" name="employee" required>
+                <option value="">Select an employee</option>
+                {% for employee in employees %}
+                <option value="{{ employee.employee_id }}" {% if selected_employee == employee.employee_id|stringformat:'s' %}selected{% endif %}>
+                  {{ employee.first_name }} {{ employee.last_name }} — ID {{ employee.employee_id }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="TAMS-form__field">
+              <label for="proxy-start">Pay period start <span aria-hidden="true">*</span></label>
+              <input id="proxy-start" name="period_start" type="date" value="{{ period_start|default:'' }}" required>
+            </div>
+            <div class="TAMS-form__field">
+              <label for="proxy-end">Pay period end (automatic)</label>
+              <input id="proxy-end" type="date" value="{{ period_end|date:'Y-m-d' }}" readonly aria-describedby="proxy-end-help">
+              <small id="proxy-end-help">Calculated after selecting Load Timecard</small>
+            </div>
+          </div>
+          <div class="proxy-form__actions">
+            <button class="TAMS-button TAMS-button--primary" type="submit">Load Timecard</button>
+          </div>
+        </form>
+      </section>
+
+      {% if timecard_loaded %} <!-- To display the weekly hours editor and submission form only after a timecard is loaded. -->
+      <form class="proxy-submission" method="post" action="{% url 'manager:proxy_timecard_create' %}">
+        <!-- Submit the completed proxy timecard using a CSRF-protected POST request. Also, employee authorization, duplicate periods, and submitted hours must be validated server-side. -->
+        {% csrf_token %}
+        <input type="hidden" name="employee" value="{{ selected_employee }}">
+        <input type="hidden" name="period_start" value="{{ period_start }}">
+        <input type="hidden" name="period_end" value="{{ period_end|date:'Y-m-d' }}">
+
+        <section class="TAMS-card proxy-card" aria-labelledby="proxy-hours-title">
+          <div class="proxy-card__heading">
+            <div class="proxy-card__icon" aria-hidden="true">02</div>
+            <div><h2 id="proxy-hours-title">Weekly Hours &amp; Approved Leave</h2><p>Enter worked hours. Approved leave is read-only and comes from employee records.</p></div>
+          </div>
+          <div class="proxy-table-scroll">
+            <table class="TAMS-table proxy-table">
+              <thead><tr><th scope="col">Day</th><th scope="col">Date</th><th scope="col">Hours worked</th><th scope="col">Approved leave</th></tr></thead>
+              <tbody>
+              {% for entry in daily_entries %} <!-- To render daily timecard entries using server-provided work dates, hours, and approved leave records. -->
+                <tr>
+                  <th scope="row">Day {{ entry.number }}</th>
+                  <td>
+                    <span class="proxy-date">{{ entry.date|date:'D, M j, Y' }}</span>
+                    <input type="hidden" name="work_date_{{ entry.number }}" value="{{ entry.date|date:'Y-m-d' }}">
+                  </td>
+                  <td>
+                    <label class="proxy-sr-only" for="proxy-hours-{{ entry.number }}">Worked hours for day {{ entry.number }}</label>
+                    <input class="proxy-hours-input" id="proxy-hours-{{ entry.number }}" name="work_hours_{{ entry.number }}" type="number" min="0" max="24" step="0.25" value="{{ entry.work_hours|default:'0' }}" required>
+                  </td>
+                  <td>
+                    {% if entry.leave_hours %}
+                      <span class="proxy-leave">{{ entry.leave_hours|floatformat:2 }} hrs{% if entry.leave_type %} · {{ entry.leave_type }}{% endif %}</span>
+                    {% else %}<span class="proxy-muted">—</span>{% endif %}
+                  </td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="4">No daily entries were supplied.</td></tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="proxy-help">Work hours must be between 0 and 24, in 0.25-hour increments. Work plus approved leave cannot exceed 24 hours per day. Validation will be performed by Django.</p>
+          <div class="proxy-totals">
+            <div><span>Worked hours</span><strong>{{ work_total|default:'0.00' }}</strong></div>
+            <div><span>Approved leave</span><strong>{{ leave_total|default:'0.00' }}</strong></div>
+            <div class="proxy-totals__combined"><span>Combined hours</span><strong>{{ combined_total|default:'0.00' }}</strong></div>
+          </div>
+          <p class="proxy-help">Totals shown here are server-rendered and will update after the backend processes submitted values.</p>
+        </section>
+
+        <section class="TAMS-card proxy-card" aria-labelledby="proxy-submit-title">
+          <div class="proxy-card__heading">
+            <div class="proxy-card__icon" aria-hidden="true">03</div>
+            <div><h2 id="proxy-submit-title">Submission Details</h2><p>Explain why this timecard is being created on the employee's behalf.</p></div>
+          </div>
+          <div class="TAMS-form__field">
+            <label for="proxy-reason">Reason for proxy submission <span aria-hidden="true">*</span></label>
+            <textarea id="proxy-reason" name="reason" rows="4" maxlength="2000" placeholder="Enter the reason for submitting this timecard on behalf of the employee..." required>{{ reason|default:'' }}</textarea>
+          </div>
+          <div class="proxy-actor"><span>Submitting manager</span><strong>{{ current_user.first_name }} {{ current_user.last_name }}</strong></div>
+          <div class="proxy-submit-actions">
+            <a class="TAMS-button TAMS-button--secondary" href="{% url 'manager:pending_timecards' %}">
+              Cancel
+            </a>
+            <button class="TAMS-button TAMS-button--primary" type="submit" name="intent" value="submit">Submit on Behalf</button>
+          </div>
+          <p class="proxy-help">
+    The displayed totals are calculated when the timecard
+    is loaded. Final totals are recalculated and validated
+    when you submit the timecard.
+</p>
+        </section>
+      </form>
+      {% else %}
+      <section class="TAMS-card proxy-card proxy-empty" aria-label="Weekly timecard preview">
+        <div class="proxy-empty__symbol" aria-hidden="true">▦</div>
+        <h2>Your weekly timecard will appear here</h2>
+        <p>Select an employee and pay-period start date, then choose <strong>Load Timecard</strong> to display the seven-day editor.</p>
+      </section>
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>
