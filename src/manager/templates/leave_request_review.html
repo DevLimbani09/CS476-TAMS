@@ -6,13 +6,13 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta content="TAMS, Time Approval Management System." name="description" />
     <title>Leave Request Review | TAMS</title>
-    <!-- Here load page-specific styles using Django's static file handling. -->    <link
+    <!-- CSS intentionally deferred. Keep shared TAMS-* classes stable across all pages. -->
+    <link
       href="{% static 'css/leave_request_review/styles.css' %}"
       rel="stylesheet"
     />
     <!-- Django later: {% load static %} and {% static 'css/styles.css' %}. -->
-    <!-- File names and form names: snake_case; IDs: kebab-case; page CSS: leave-request-review. -->
-    <!-- Here load page-specific styles using Django's static file handling. -->
+    <!-- File names and form names: snake_case; IDs: kebab-case; page CSS: leave-request-review__*. -->
     <script defer src="{% static 'css/js/event_handlers.js' %}"></script>
     <script defer src="{% static 'css/js/event_registration.js' %}"></script>
   </head>
@@ -20,7 +20,8 @@
     class="TAMS-app page-leave-request-review"
     data-page="leave_request_review"
   >
-    <!-- Shared sidebar navigation using Django named URL routes. -->    <aside aria-label="Main navigation" class="TAMS-sidebar">
+    <!-- Shared sidebar structure. Content is role-aware when integrated with Django. -->
+    <aside aria-label="Main navigation" class="TAMS-sidebar">
       <div class="TAMS-sidebar__brand">TAMS</div>
       <nav aria-label="Primary" class="TAMS-sidebar__nav">
         <ul class="TAMS-sidebar__list">
@@ -110,7 +111,6 @@
         </div>
       </header>
       <main class="TAMS-main" id="main-content">
-        <!-- To display server-side validation errors and Django feedback messages. -->
         {% if error %}
         <div class="TAMS-alert TAMS-alert--error" role="alert">{{ error }}</div>
         {% endif %} {% if messages %}{% for message in messages %}
@@ -135,7 +135,7 @@
           <h2 class="TAMS-card__title" id="leave-request-review-request-title">
             Leave Request Details
           </h2>
-          <!-- To display leave request details retrieved from the Django backend. -->
+
           <dl class="leave-request-review__details">
             <div class="leave-request-review__detail">
               <dt>Employee</dt>
@@ -163,7 +163,6 @@
             <div class="leave-request-review__detail">
               <dt>Available Balance</dt>
               <dd>
-                <!-- To display the available leave balance when provided, including zero balances. -->
                 {% if available_balance != None %}
                 {{available_balance|floatformat:2 }} hrs {% else %} Not
                 available {% endif %}
@@ -193,15 +192,13 @@
             balance before approving, and sync approved leave into timecards
             exactly once.
           </p>
-          <!-- Submit the manager's approval or rejection with CSRF protection. Also, leave eligibility, balance, and authorization must be validated on server-side. -->
           <form
             action="{% url 'manager:leave_request_review' %}"
             class="TAMS-form leave-request-review__form"
             method="post"
           >
-
             {% csrf_token %}
-            <!-- Below here identify the leave request being reviewed while form submission. -->
+
             <input type="hidden" name="id" value="{{ leave_request.pk }}" />
 
             <div
@@ -221,7 +218,6 @@
               ></textarea>
             </div>
 
-            <!-- Below here allows approval/rejection only for pending leave requests. -->
             <div class="TAMS-form__actions">
               {% if leave_request and leave_request.status == 'pending' %}
 
@@ -240,13 +236,12 @@
                 type="submit"
                 value="reject"
               >
-
                 Reject Leave
               </button>
 
               {% elif leave_request %}
 
-              <p> <!-- To display the current status when the request is no longer pending... -->
+              <p>
                 This leave request has already been {{
                 leave_request.status|lower }}.
               </p>

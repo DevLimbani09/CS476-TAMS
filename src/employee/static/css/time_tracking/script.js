@@ -68,7 +68,7 @@
   if (Number.isNaN(week.getTime())) week = monday(new Date());
   let editingId = null;
   let busy = false;
-  // Draw the selected week and total work and break hours separately.
+
   function render() {
     const last = addDays(week, 6);
     $("week-label").textContent =
@@ -96,7 +96,6 @@
         .reduce((n, e) => n + minutes(e.end) - minutes(e.start), 0);
       head += `<div class="time-tracking__day-heading ${key === today ? "is-today" : ""}"><strong>${day.toLocaleDateString("en-CA", { weekday: "short" })}</strong><span>${fmtDate(day)}</span><small>${fmtHours(total)} logged</small></div>`;
       body += `<div class="time-tracking__day-column ${key === today ? "is-today" : ""}">`;
-           // Use the start time to place each block and its duration to set the height.
       for (const e of daily) {
         const top = ((minutes(e.start) - startHour * 60) * pxPerHour) / 60;
         const height = ((minutes(e.end) - minutes(e.start)) * pxPerHour) / 60;
@@ -136,7 +135,6 @@
     url.searchParams.set("week", dateKey(monday(d)));
     window.location.assign(url.toString());
   }
-    // Send the save or delete request to Django and pass any error back to the form.
   async function sendAction(data) {
     const csrf = form.querySelector('[name="csrfmiddlewaretoken"]')?.value;
     if (!csrf)
@@ -226,7 +224,6 @@
       return showError(
         "This calendar supports entries from 7:00 AM to 7:00 PM.",
       );
-          // Check for overlaps on the same day. Skip the entry we're editing.
     if (
       entries.some(
         (e) =>

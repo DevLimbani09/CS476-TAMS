@@ -1,4 +1,4 @@
-"""Handle timecard saves, leave requests, and shift tracking."""
+"""Business operations restricted to columns present in the supplied schema."""
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal, InvalidOperation
 from django.core.exceptions import ValidationError
@@ -31,7 +31,6 @@ def post_notification(user,kind,title,message):
     if not user or not user.account_status:return
     def send():
         Notification.objects.create(user=user,title=str(title)[:255],message=str(message)[:255],notification_type=kind,is_read=False,created_at=timezone.now())
-        # Send the notification only after the database changes are saved.
     transaction.on_commit(send)
 
 
@@ -241,7 +240,7 @@ def save_timecard(user, data, timecard=None, proxy=False):
     card.approved_time = None
 
     card.save()
-    # Replace the old daily entries with the seven rows from the form.
+
     card.entries.all().delete()
 
     for entry in entries:
@@ -421,7 +420,7 @@ def create_leave(user, data):
         end
     )
 
-      # Lock the balance so two requests for the same leave type can't both use the same hours.
+    # Lock the employee's balance row while checking availability.
     balance = LeaveBalance.objects.select_for_update().filter(
         employee_id=user.employee_id,
         leave_type=kind,
@@ -510,7 +509,7 @@ def start_shift(user):
     now = timezone.now()
 
     try:
-     
+        # Save the new session in Supabase.
         session = TimeTrackingSession.objects.create(
             user=user,
             start_datetime=now,

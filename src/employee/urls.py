@@ -18,16 +18,13 @@ urlpatterns = [
     path('leave_request_details.html', views.make_view('leave_request_details'), name='leave_request_details'),
     path('leave_history.html', views.make_view('leave_history'), name='leave_history'),
     path('leave_balance.html', views.make_view('leave_balance'), name='leave_balance'),
-       # Use the ID in the URL to open a specific timecard or leave request.
     path('timecard_details/<int:pk>/', lambda request, pk: views.page_with_id(request, 'timecard_details', pk), name='timecard_details_with_id'),
     path('leave_request_details/<int:pk>/', lambda request, pk: views.page_with_id(request, 'leave_request_details', pk), name='leave_request_details_with_id'),
-        # Send links for shared pages to their existing routes.
     path('notifications.html', RedirectView.as_view(pattern_name='shared:notifications', permanent=False)),
     path('profile.html', RedirectView.as_view(pattern_name='shared:profile', permanent=False)),
     path('settings.html', RedirectView.as_view(pattern_name='shared:settings', permanent=False)),
     path('help_support.html', RedirectView.as_view(pattern_name='shared:help_support', permanent=False)),
     path('dashboard.html', RedirectView.as_view(pattern_name='dashboard', permanent=False)),
-       # The calendar sends save and delete requests to this URL.
     path(
         'time_tracking/save/',
         save_tracking_entry,

@@ -1,4 +1,4 @@
-"""Map employee records to the existing tables in Supabase."""
+"""Exact mappings to existing Supabase public tables; no Django-managed tables."""
 from django.db import models
 from django.conf import settings
 
@@ -13,18 +13,18 @@ class Timecard(models.Model):
     )
 
     approved_time = models.DateTimeField(null=True)
-    # The database column is spelled "submisson_date".
+
     submission_date = models.DateTimeField(
         db_column='submisson_date',
         null=True
     )
     period_start = models.DateTimeField(db_column='start_period')
     period_end = models.DateTimeField(db_column='end_period')
-        # The database column is spelled "satus", so keep that spelling in db_column.
-    status = models.CharField(max_length=255, db_column='satus')
-  
-    approver_id = models.BigIntegerField()
     
+    status = models.CharField(max_length=255, db_column='satus')
+    # stored_total_hours = models.BigIntegerField(db_column='total_hours')
+    approver_id = models.BigIntegerField()
+    # approved_time = models.DateTimeField()
     created_at = models.DateTimeField(db_column='creation_date', null=True)
     @property
     def total_hours(self): return self.stored_total_hours
@@ -70,7 +70,6 @@ class LeaveRequest(models.Model):
     requested_hours = models.FloatField(db_column='leave_hours')
     status = models.CharField(max_length=255)
     reviewed_at = models.DateTimeField(db_column='approved_datetime')
-        # Store the hours for each date so one request can cover several days.
     daily_leave_hours = models.JSONField(
         null=True,
         blank=True

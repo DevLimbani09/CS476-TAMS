@@ -1,4 +1,4 @@
-
+/* Standalone TAMS calendar stylesheet. No other CSS required. */
 :root{font-family:Arial,Helvetica,sans-serif;color:#17233a;background:#f4f6fb;font-synthesis:none}
 *{box-sizing:border-box}body.TAMS-app{margin:0;background:#f4f6fb;color:#17233a;font-size:14px;line-height:1.45}
 .TAMS-sidebar{position:fixed;inset:0 auto 0 0;width:230px;background:#18283f;color:white;padding:24px 14px;overflow-y:auto;z-index:10}
@@ -19,7 +19,8 @@
 .TAMS-button:hover{filter:brightness(.97)}.TAMS-button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
 .TAMS-alert{padding:12px;margin-bottom:12px;border-radius:7px;background:#eff6ff}.TAMS-alert--error{background:#fee2e2}
 @media(max-width:800px){.TAMS-sidebar{position:static;width:auto;padding:12px}.TAMS-sidebar__brand{padding:4px 8px}.TAMS-sidebar__nav{display:none}.TAMS-layout{margin-left:0}.TAMS-header{padding:13px 16px}.TAMS-main{padding:14px}}
-/* Style the week controls, hour totals, calendar grid, and entry form. */
+/* Append these rules to your EXISTING css/time_tracking/styles.css.
+   Keep existing TAMS sidebar, header and button styles. */
 .time-tracking__heading{margin-bottom:20px}
 .time-tracking__calendar-card{padding:0;overflow:hidden}
 .time-tracking__toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:18px}

@@ -96,9 +96,8 @@
         </form>
       </section>
 
-      {% if timecard_loaded %} <!-- To display the weekly hours editor and submission form only after a timecard is loaded. -->
+      {% if timecard_loaded %}
       <form class="proxy-submission" method="post" action="{% url 'manager:proxy_timecard_create' %}">
-        <!-- Submit the completed proxy timecard using a CSRF-protected POST request. Also, employee authorization, duplicate periods, and submitted hours must be validated server-side. -->
         {% csrf_token %}
         <input type="hidden" name="employee" value="{{ selected_employee }}">
         <input type="hidden" name="period_start" value="{{ period_start }}">
@@ -113,7 +112,7 @@
             <table class="TAMS-table proxy-table">
               <thead><tr><th scope="col">Day</th><th scope="col">Date</th><th scope="col">Hours worked</th><th scope="col">Approved leave</th></tr></thead>
               <tbody>
-              {% for entry in daily_entries %} <!-- To render daily timecard entries using server-provided work dates, hours, and approved leave records. -->
+              {% for entry in daily_entries %}
                 <tr>
                   <th scope="row">Day {{ entry.number }}</th>
                   <td>

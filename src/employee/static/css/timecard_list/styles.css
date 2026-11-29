@@ -1,4 +1,11 @@
-	/* Styles for the timecard list. */
+/* TAMS: employee/timecard_list.html — independent page stylesheet.
+   Edit only this file to change this page.
+   Shared TAMS-* class names are intentionally retained for consistent styling. */
+/* TAMS Shared Design System — v1.0
+   One stylesheet for all 48 HTML screens. Shared TAMS-* names must remain stable.
+   Page-specific overrides should be placed at the end of this file.
+   Design tokens allow future team-wide changes without editing individual HTML files.
+*/
 :root{color-scheme:light;--navy:#142c50;--navy-deep:#0c1d37;--blue:#2563eb;--blue-hover:#1d4ed8;--sky:#eaf2ff;--bg:#f3f6fb;--surface:#fff;--text:#17243a;--muted:#63738b;--line:#dce5f0;--green:#14804a;--red:#be3545;--orange:#a66b13;--shadow:0 6px 22px rgba(22,43,78,.065);--radius:14px;--sidebar-width:248px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
 *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.55}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit}button{cursor:pointer}img{max-width:100%}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.2}h2{font-size:1.15rem}h3{font-size:1rem}small{color:var(--muted)}:focus-visible{outline:3px solid #7ba8ff;outline-offset:3px}[hidden]{display:none!important}
 /* App shell: sidebar and header are the same across employee, manager and admin screens. */

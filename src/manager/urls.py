@@ -1,11 +1,9 @@
 from django.urls import path
 from . import views
 
-# URL namespace for the manager module.
 app_name = 'manager'
 
 urlpatterns = [
-    
     path('manager_dashboard.html', views.make_view('manager_dashboard'), name='manager_dashboard'),
     path('assigned_employees.html', views.make_view('assigned_employees'), name='assigned_employees'),
     path('pending_timecards.html', views.make_view('pending_timecards'), name='pending_timecards'),

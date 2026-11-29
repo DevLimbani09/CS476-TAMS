@@ -1,1 +1,1 @@
-# Use a separate test database with the same schema as Supabase.
+"""Integration tests require a disposable database matching the supplied Supabase schema."""

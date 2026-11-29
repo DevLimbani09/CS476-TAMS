@@ -195,8 +195,7 @@
             </thead>
 
             <tbody>
-              {# Show current leave requests with their dates, hours, and status. #}
-              	{% for leave in current_leave_requests %}
+              {% for leave in current_leave_requests %}
               <tr>
                 <td>{{ leave.leave_type }}</td>
 

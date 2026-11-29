@@ -1,4 +1,4 @@
-	// Connect the validation handlers to each form when the page loads.
+// Register events for forms belonging to this application.
 document.addEventListener("DOMContentLoaded", function () {
     const forms = document.querySelectorAll("form");
     console.log("TAMS validation loaded:", document.body.dataset.page, forms.length, "form(s)");

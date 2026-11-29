@@ -15,7 +15,7 @@
     <!-- File names and form names: snake_case; IDs: kebab-case; page CSS: manager-dashboard__*. -->
   </head>
   <body class="TAMS-app page-manager-dashboard" data-page="manager_dashboard">
-    <!-- Shared Sidebar and navigation with Django based named URLs. -->
+    <!-- Shared Sidebar -->
     <aside class="TAMS-sidebar" aria-label="Main navigation">
       <div class="TAMS-sidebar__brand">TAMS</div>
       <nav class="TAMS-sidebar__nav" aria-label="Primary">
@@ -43,7 +43,7 @@
             >
           </li>
         </ul>
-        <!-- To add manager-specific navigation for approvals and team management features. -->
+
         <p class="TAMS-sidebar__section-title">Manager Tools</p>
         <ul class="TAMS-sidebar__list TAMS-sidebar__role-list">
           <li class="TAMS-sidebar__item">
@@ -106,7 +106,7 @@
         </div>
       </header>
       <main class="TAMS-main" id="main-content">
-        {% if error %} <!-- To display server-side validation errors and Django feedback messages. -->
+        {% if error %}
         <div class="TAMS-alert TAMS-alert--error" role="alert">{{ error }}</div>
         {% endif %} {% if messages %}{% for message in messages %}
         <div class="TAMS-alert" role="status">{{ message }}</div>
@@ -158,8 +158,8 @@
             </article>
           </div>
         </section>
-        <!-- To display recent Team Activity section as well as employee submissions and approval status. -->        
-         <section
+        <!-- Recent Team Activity section -->
+        <section
           class="TAMS-card manager-dashboard__activity"
           aria-labelledby="manager-dashboard-activity-title"
         >

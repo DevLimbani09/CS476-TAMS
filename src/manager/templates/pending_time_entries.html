@@ -7,8 +7,8 @@
 <title>Pending Time Entries | TAMS</title>
 <!-- CSS intentionally deferred. Keep shared TAMS-* classes stable across all pages. -->
 <link href="{% static 'css/pending_time_entries/styles.css' %}" rel="stylesheet"/>
+<!-- Django later: {% load static %} and {% static 'css/styles.css' %}. -->
 <!-- File names and form names: snake_case; IDs: kebab-case; page CSS: pending-time-entries__*. -->
- <!-- Load shared JavaScript event handlers and event registration scripts. -->
     <script defer src="{% static 'css/js/event_handlers.js' %}"></script>
     <script defer src="{% static 'css/js/event_registration.js' %}"></script>
 </head>

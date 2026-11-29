@@ -6,14 +6,13 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta content="TAMS, Time Approval Management System." name="description" />
     <title>Delegation Management | TAMS</title>
-    <!-- Here load page-specific styles, using Django's static file handling. -->
-     <link
+    <!-- CSS intentionally deferred. Keep shared TAMS-* classes stable across all pages. -->
+    <link
       href="{% static 'css/delegation_management/styles.css' %}"
       rel="stylesheet"
     />
     <!-- Django later: {% load static %} and {% static 'css/styles.css' %}. -->
     <!-- File names and form names: snake_case; IDs: kebab-case; page CSS: delegation-management__*. -->
-    <!-- Here load shared JavaScript event handlers and event registration scripts. -->
     <script defer src="{% static 'css/js/event_handlers.js' %}"></script>
     <script defer src="{% static 'css/js/event_registration.js' %}"></script>
   </head>
@@ -113,8 +112,7 @@
         </div>
       </header>
       <main class="TAMS-main" id="main-content">
-
-        {% if error %} <!-- To display server-side validation errors and Django feedback messages in case something goes sideways. -->
+        {% if error %}
         <div class="TAMS-alert TAMS-alert--error" role="alert">{{ error }}</div>
         {% endif %} {% if messages %}{% for message in messages %}
         <div class="TAMS-alert" role="status">{{ message }}</div>
@@ -144,7 +142,7 @@
             Manager must be authorized. Delegate must be active and eligible.
             Rights must expire and be revocable.
           </p>
-          <!-- Django: add {% csrf_token %}; check eligibility, date validation, and authorization must be enforced on the server-side. -->
+          <!-- Django: add {% csrf_token %}; validate and authorize all actions on the server. -->
           <form
             action=""
             class="TAMS-form delegation-management__form"
@@ -282,7 +280,6 @@
             </thead>
 
             <tbody>
-            <!-- Dynamically display delegation records provided by the Django view. -->
               {% for delegation in delegations %}
               <tr>
                 <td>
@@ -304,7 +301,6 @@
                 </td>
 
                 <td>
-                <!-- To submit a revocation request using the delegation ID and revoke session. The server must verify ownership and authorization before revoking session and restricting access. -->
                   {% if delegation.active_status %}
                   <form
                     method="post"

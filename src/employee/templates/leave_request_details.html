@@ -204,8 +204,7 @@
             method="post"
             action=""
           >
-           {# Tell Django that this form submission should cancel the request. #}
-           {% csrf_token %}
+            {% csrf_token %}
             <input name="intent" type="hidden" value="cancel" />
             <button
               class="TAMS-button TAMS-button--secondary"

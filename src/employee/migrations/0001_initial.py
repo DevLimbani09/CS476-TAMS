@@ -14,9 +14,6 @@ class Migration(migrations.Migration):
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
-    # Set up the original tables for timecards, daily entries, shift
-    # tracking, leave requests, and leave balances.
-    
     operations = [
         migrations.CreateModel(
             name='LeaveRequest',

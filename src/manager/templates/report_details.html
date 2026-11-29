@@ -11,7 +11,7 @@
 <!-- File names and form names: snake_case; IDs: kebab-case; page CSS: report-details__*. -->
 </head>
 <body class="TAMS-app page-report-details" data-page="report_details">
-    <!-- Shared Sidebar and navigation with Django URLs -->
+    <!-- Shared Sidebar -->
     <aside class="TAMS-sidebar" aria-label="Main navigation">
         <div class="TAMS-sidebar__brand">TAMS</div>
         <nav class="TAMS-sidebar__nav" aria-label="Primary">
@@ -22,8 +22,7 @@
                 <li class="TAMS-sidebar__item"><a class="TAMS-sidebar__link" href="{% url 'shared:settings' %}">Settings</a></li>
                 <li class="TAMS-sidebar__item"><a class="TAMS-sidebar__link" href="{% url 'shared:help_support' %}">Help &amp; Support</a></li>
             </ul>
-
-            <!-- Manager-specific navigation for approvals/rejections and other team management features. -->
+            
             <p class="TAMS-sidebar__section-title">Manager Tools</p>
             <ul class="TAMS-sidebar__list TAMS-sidebar__role-list">
                 <li class="TAMS-sidebar__item"><a class="TAMS-sidebar__link" href="{% url 'manager:manager_dashboard' %}">Manager Dashboard</a></li>
@@ -54,7 +53,7 @@
                 <h1 class="TAMS-page-heading__title" id="report-details-title">Report Details</h1>
                 <p class="TAMS-page-heading__description">Review totals and breakdowns for an authorized team report.</p>
             </section>
-            <!-- Advance Reporting Summary section -->
+            <!-- Report Summary section -->
             <section class="TAMS-card report-details__summary" aria-labelledby="report-details-summary-title">
                 <h2 class="TAMS-card__title" id="report-details-summary-title">Report Summary</h2>
                 <dl class="report-details__details">

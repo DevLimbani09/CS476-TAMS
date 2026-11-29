@@ -1,4 +1,11 @@
-
+/* TAMS: employee/time_tracking.html — independent page stylesheet.
+   Edit only this file to change this page.
+   Shared TAMS-* class names are intentionally retained for consistent styling. */
+/* TAMS Shared Design System — v1.0
+   One stylesheet for all 48 HTML screens. Shared TAMS-* names must remain stable.
+   Page-specific overrides should be placed at the end of this file.
+   Design tokens allow future team-wide changes without editing individual HTML files.
+*/
 :root {
   color-scheme: light;
   --navy: #142c50;
@@ -620,7 +627,8 @@ small {
   }
 }
 
-/* Set the layout for the weekly calendar, hour totals, and entry form. */
+/* Append these rules to your EXISTING css/time_tracking/styles.css.
+   Keep existing TAMS sidebar, header and button styles. */
 .time-tracking__heading {
   margin-bottom: 20px;
 }

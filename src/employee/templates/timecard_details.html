@@ -203,7 +203,6 @@
             </thead>
 
             <tbody>
-              {# Show work hours and approved leave separately for each day. #}
               {% for row in daily_rows %}
               <tr>
                 <td>{{ row.date|date:"D, M d, Y" }}</td>

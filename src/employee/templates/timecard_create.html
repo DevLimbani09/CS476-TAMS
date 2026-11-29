@@ -470,7 +470,6 @@
         </section>
       </main>
     </div>
-    {# Pass approved leave by date to the script so it can show leave hours for each day. #}
     {{ approved_leave_by_date|json_script:"tams-approved-leave-by-date" }}
     <script>
       (() => {

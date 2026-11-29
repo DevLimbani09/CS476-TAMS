@@ -315,9 +315,7 @@
                 Calculate Leave
               </button>
               <!-- prettier-ignore -->
-              {# Show Submit only after the employee previews the request and enters 
-                hours within the available balance. #}
-                {% if leave_preview_ready and leave_hours_entered and not insufficient_balance and requested_total > 0 %}
+              {% if leave_preview_ready and leave_hours_entered and not insufficient_balance and requested_total > 0 %}
               <button
                 class="TAMS-button TAMS-button--primary"
                 type="submit"

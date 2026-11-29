@@ -9,9 +9,6 @@ class Migration(migrations.Migration):
     dependencies = [
         ('employee', '0001_initial'),
     ]
-    
-    # A daily time entry can link to a leave request when it applies.
-    # If the request is deleted, keep the time entry and clear the link.
 
     operations = [
         migrations.AddField(

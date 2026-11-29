@@ -162,7 +162,7 @@ def save_tracking_entry(request):
 
         if timezone.is_naive(start_datetime) or timezone.is_naive(end_datetime):
             raise ValidationError('Invalid timezone.')
-        # Check for overlapping completed entries. Back-to-back entries are allowed.
+
         overlapping = TimeTrackingSession.objects.filter(
             user=request.user,
             status='completed',
@@ -221,7 +221,7 @@ def selected_id(request, field='id'):
 
 @role_required('employee')
 def page(request,page):
-    
+    # debugging
     if page not in PAGES:
         raise ValueError('Unsupported employee page')
     user=request.user
@@ -405,7 +405,7 @@ def page(request,page):
                 if entry.work_date
             }
 
-                        # Fill the seven form rows with saved work hours and approved leave.
+            # Prepare the seven daily rows
             edit_rows = []
 
             for index in range(1, 8):
@@ -509,7 +509,7 @@ def page(request,page):
         if page == 'time_tracking':
             week_start = tracking_week(request)
             entries = tracking_entries(user, week_start)
-            # Pass entries with an end time to the calendar for the selected week.
+
             context['tracking_entries_json'] = [
                 tracking_entry_data(entry)
                 for entry in entries
@@ -662,7 +662,7 @@ def page(request,page):
             if action != 'preview':
                 raise ValidationError('Invalid leave request action.')
 
-               # Load leave balances and build the preview. Only Submit saves the request.
+        # Request Leave page: load balances and calculate preview
         if page == 'leave_request_create':
             current_year = timezone.localdate().year
 
@@ -786,7 +786,8 @@ def page(request,page):
 
             context['period_start'] = start.isoformat()
 
-                        # Load approved leave for last year, this year, and next year.
+            # Load approved leave for the current year,
+            # including dates near the year boundaries.
             first_day = date(today.year - 1, 1, 1)
             last_day = date(today.year + 1, 12, 31)
 
@@ -814,7 +815,7 @@ def make_view(page_name):
 
 @role_required('employee')
 def page_with_id(request,name,pk):
-    # Put the ID from the URL where the shared page handler expects to find it.
+    # Avoid manipulating QueryDict or relying on mutable global request state.
     request.GET=request.GET.copy()
     request.GET['id']=str(pk)
     return page(request,name)
