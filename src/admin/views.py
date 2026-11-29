@@ -261,15 +261,14 @@ def page(request, page):
                     account_status=True,
                     must_change_password=True,
                 )
-
-                # This function assigns initial leave balances to the new employee.
+                # This function automatically assigns initial leave balances.
                 # function logic:
-                #   retrieve the configured leave types and initial hours
-                #   create a leave balance record for each leave type
+                #   retrieve leave types from the configured leave policy
+                #   create initial balances for the newly created employee
                 #   initialize used leave hours to zero
-                #   save the balances in the existing Supabase table
-
-            initialize_leave_balances(employee)
+                #   ensure account creation and balance allocation succeed together
+                if role in ("employee", "manager"):
+                    initialize_leave_balances(employee)
 
             # The temporary password is not stored
             # in plaintext in the users table.
