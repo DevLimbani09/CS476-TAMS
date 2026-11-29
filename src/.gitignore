@@ -1,7 +1,1 @@
-/admin/
-/authentication/
-/config/
-/employee/
-/shared/
-system/templates
-system/Static
+.gitignore
