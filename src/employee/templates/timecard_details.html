@@ -138,8 +138,8 @@
             <div class="timecard-details__detail">
               <dt>Pay period</dt>
               <dd>
-                {{ timecard.period_start|date:"M d, Y" }} to {{
-                timecard.period_end|date:"M d, Y" }}
+                {{ timecard.period_start|date:"M d, Y" }} to
+                {{timecard.period_end|date:"M d, Y" }}
               </dd>
             </div>
 
@@ -166,8 +166,8 @@
             <div class="timecard-details__detail">
               <dt>Submitted on</dt>
               <dd>
-                {% if timecard.submitted_at %} {{ timecard.submitted_at|date:"M
-                d, Y" }} {% else %} Not submitted {% endif %}
+                <!-- prettier-ignore -->
+                {% if timecard.submitted_at %} {{timecard.submitted_at|date:"M d, Y"}} {% else %} Not submitted {% endif %}
               </dd>
             </div>
 
