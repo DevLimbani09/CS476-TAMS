@@ -110,4 +110,10 @@ function handleFormSubmit(event) {
     console.log("TAMS: submitting form to Django");
     return;
   }
+
+  // Preserve demo behaviour for unconnected pages.
+  event.preventDefault();
+
+  console.log("TAMS: validation passed (demo only)");
+  alert("Validation successful! Backend submission is not connected yet.");
 }

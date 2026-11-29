@@ -9,6 +9,7 @@ from django.db.models import Q
 from django.utils import timezone
 from django.shortcuts import get_object_or_404, redirect, render
 from authentication.access import role_required
+from employee.leave_accrual import initialize_leave_balances
 
 User = get_user_model()
 
@@ -260,6 +261,15 @@ def page(request, page):
                     account_status=True,
                     must_change_password=True,
                 )
+
+                # This function assigns initial leave balances to the new employee.
+                # function logic:
+                #   retrieve the configured leave types and initial hours
+                #   create a leave balance record for each leave type
+                #   initialize used leave hours to zero
+                #   save the balances in the existing Supabase table
+
+            initialize_leave_balances(employee)
 
             # The temporary password is not stored
             # in plaintext in the users table.
