@@ -1,0 +1,346 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TAMS, Time Approval Management System." />
+    <title>Leave History | TAMS</title>
+
+    <link rel="stylesheet" href="{% static 'css/leave_history/styles.css' %}" />
+
+    <!-- File names and form names: snake_case; IDs: kebab-case; page CSS: leave-history__*. -->
+  </head>
+  <body class="TAMS-app page-leave-history" data-page="leave_history">
+    <!-- Shared Sidebar -->
+    <aside class="TAMS-sidebar" aria-label="Main navigation">
+      <div class="TAMS-sidebar__brand">TAMS</div>
+      <nav class="TAMS-sidebar__nav" aria-label="Primary">
+        <ul class="TAMS-sidebar__list">
+          <li class="TAMS-sidebar__item">
+            <a
+              class="TAMS-sidebar__link"
+              href="{% url 'shared:notifications' %}"
+              >Notifications</a
+            >
+          </li>
+          <li class="TAMS-sidebar__item">
+            <a class="TAMS-sidebar__link" href="{% url 'shared:profile' %}"
+              >My Profile</a
+            >
+          </li>
+          <li class="TAMS-sidebar__item">
+            <a class="TAMS-sidebar__link" href="{% url 'shared:settings' %}"
+              >Settings</a
+            >
+          </li>
+          <li class="TAMS-sidebar__item">
+            <a class="TAMS-sidebar__link" href="{% url 'shared:help_support' %}"
+              >Help &amp; Support</a
+            >
+          </li>
+        </ul>
+
+        <p class="TAMS-sidebar__section-title">Employee Tools</p>
+        <ul class="TAMS-sidebar__list TAMS-sidebar__role-list">
+          <li class="TAMS-sidebar__item">
+            <a
+              class="TAMS-sidebar__link"
+              href="{% url 'employee:employee_dashboard' %}"
+              >Employee Dashboard</a
+            >
+          </li>
+          <li class="TAMS-sidebar__item">
+            <a
+              class="TAMS-sidebar__link"
+              href="{% url 'employee:timecard_list' %}"
+              >My Timecards</a
+            >
+          </li>
+          <li class="TAMS-sidebar__item">
+            <a
+              class="TAMS-sidebar__link"
+              href="{% url 'employee:time_tracking' %}"
+              >Track Time</a
+            >
+          </li>
+          <li class="TAMS-sidebar__item">
+            <a
+              class="TAMS-sidebar__link"
+              href="{% url 'employee:leave_dashboard' %}"
+              aria-current="page"
+              >Leave</a
+            >
+          </li>
+          <li class="TAMS-sidebar__item">
+            <a
+              class="TAMS-sidebar__link"
+              href="{% url 'employee:leave_balance' %}"
+              >Leave Balance</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </aside>
+    <div class="TAMS-layout">
+      <!--Shared Header-->
+      <header class="TAMS-header">
+        <span class="TAMS-header__page-name">Leave History</span>
+        <div class="TAMS-header__actions">
+          <a
+            class="TAMS-header__notification-link"
+            href="{% url 'shared:notifications' %}"
+            >Notifications</a
+          >
+          <a class="TAMS-header__profile-link" href="{% url 'shared:profile' %}"
+            >Profile</a
+          >
+        </div>
+      </header>
+      <main class="TAMS-main" id="main-content">
+        {% if error %}
+        <div class="TAMS-alert TAMS-alert--error" role="alert">{{ error }}</div>
+        {% endif %} {% if messages %}{% for message in messages %}
+        <div class="TAMS-alert" role="status">{{ message }}</div>
+        {% endfor %}{% endif %}
+
+        <!-- Page heading -->
+        <section
+          class="TAMS-page-heading leave-history__heading"
+          aria-labelledby="leave-history-title"
+        >
+          <h1 class="TAMS-page-heading__title" id="leave-history-title">
+            Leave History
+          </h1>
+          <p class="TAMS-page-heading__description">
+            View your previous leave requests and approval decisions.
+          </p>
+        </section>
+        <!-- Filter Leave Requests section -->
+        <section
+          class="TAMS-card leave-history__filters"
+          aria-labelledby="leave-history-filters-title"
+        >
+          <h2 class="TAMS-card__title" id="leave-history-filters-title">
+            Filter Leave Requests
+          </h2>
+
+          <form class="TAMS-form leave-history__form" method="get" action="">
+            <!-- From Date -->
+            <div class="TAMS-form__field leave-history__start-date-field">
+              <label class="TAMS-form__label" for="leave-history-start-date">
+                From
+              </label>
+
+              <input
+                class="TAMS-form__input"
+                type="date"
+                id="leave-history-start-date"
+                name="start_date"
+                value="{{ selected_start_date }}"
+              />
+            </div>
+
+            <!-- To Date -->
+            <div class="TAMS-form__field leave-history__end-date-field">
+              <label class="TAMS-form__label" for="leave-history-end-date">
+                To
+              </label>
+
+              <input
+                class="TAMS-form__input"
+                type="date"
+                id="leave-history-end-date"
+                name="end_date"
+                value="{{ selected_end_date }}"
+              />
+            </div>
+
+            <!-- Status -->
+            <div class="TAMS-form__field leave-history__status-field">
+              <label class="TAMS-form__label" for="leave-history-status">
+                Status
+              </label>
+
+              <select
+                class="TAMS-form__input"
+                id="leave-history-status"
+                name="status"
+              >
+                <option
+                  value="all"
+                  {%
+                  if
+                  selected_status=""
+                  ="all"
+                  %}selected{%
+                  endif
+                  %}
+                >
+                  All requests
+                </option>
+
+                <option
+                  value="pending"
+                  {%
+                  if
+                  selected_status=""
+                  ="pending"
+                  %}selected{%
+                  endif
+                  %}
+                >
+                  Pending
+                </option>
+
+                <option
+                  value="approved"
+                  {%
+                  if
+                  selected_status=""
+                  ="approved"
+                  %}selected{%
+                  endif
+                  %}
+                >
+                  Approved
+                </option>
+
+                <option
+                  value="rejected"
+                  {%
+                  if
+                  selected_status=""
+                  ="rejected"
+                  %}selected{%
+                  endif
+                  %}
+                >
+                  Rejected
+                </option>
+
+                <option
+                  value="cancelled"
+                  {%
+                  if
+                  selected_status=""
+                  ="cancelled"
+                  %}selected{%
+                  endif
+                  %}
+                >
+                  Cancelled
+                </option>
+              </select>
+            </div>
+
+            <!-- Actions -->
+            <div class="TAMS-form__actions">
+              <button class="TAMS-button TAMS-button--primary" type="submit">
+                Search Leave History
+              </button>
+
+              <a
+                class="TAMS-button TAMS-button--secondary"
+                href="{% url 'employee:leave_history' %}"
+              >
+                Clear Filters
+              </a>
+            </div>
+          </form>
+
+          <div
+            class="TAMS-alert TAMS-alert--error leave-history__error"
+            role="alert"
+            id="leave-history-error"
+            hidden
+          >
+            Unable to complete this action. Check the form and try again.
+          </div>
+          <div
+            class="TAMS-alert TAMS-alert--success leave-history__success"
+            role="status"
+            id="leave-history-success"
+            hidden
+          >
+            Changes saved.
+          </div>
+        </section>
+        <!-- Previous Requests section -->
+        <section
+          class="TAMS-card leave-history__results"
+          aria-labelledby="leave-history-results-title"
+        >
+          <h2 class="TAMS-card__title" id="leave-history-results-title">
+            Previous Requests
+          </h2>
+          <table class="TAMS-table leave-history__table">
+            <caption>
+              Historical leave requests
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Leave type</th>
+                <th scope="col">Dates</th>
+                <th scope="col">Hours</th>
+                <th scope="col">Status</th>
+                <th scope="col">Reviewer</th>
+                <th scope="col">Details</th>
+              </tr>
+            </thead>
+
+            <tbody>
+             {# Show the requests that match the filters, along with their review status. #}
+                	{% for leave in leave_requests %}
+              <tr>
+                <!-- Leave Type -->
+                <td>{{ leave.leave_type }}</td>
+
+                <!-- Dates -->
+                <td>
+                  {{ leave.start_datetime|date:"M d, Y" }} -
+                  {{leave.end_datetime|date:"M d, Y" }}
+                </td>
+
+                <!-- Requested Hours -->
+                <td>{{ leave.requested_hours|floatformat:2 }} hours</td>
+
+                <!-- Approval Status -->
+                <td>{{ leave.status|title }}</td>
+
+                <!-- Reviewer -->
+                <td>
+                  {% if leave.approved_by %} {{ leave.approved_by }} {% else %}
+                  Not reviewed {% endif %}
+                </td>
+
+                <!-- Details -->
+                <td>
+                  <a
+                    class="TAMS-button TAMS-button--secondary"
+                    href="{% url 'employee:leave_request_details_with_id' pk=leave.pk %}"
+                  >
+                    View Details
+                  </a>
+                </td>
+              </tr>
+
+              {% empty %}
+
+              <tr>
+                <td colspan="6">No leave requests match these filters.</td>
+              </tr>
+
+              {% endfor %}
+            </tbody>
+          </table>
+          <a
+            class="TAMS-button TAMS-button--secondary"
+            href="{% url 'employee:leave_dashboard' %}"
+            >Back to Leave Dashboard</a
+          >
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
