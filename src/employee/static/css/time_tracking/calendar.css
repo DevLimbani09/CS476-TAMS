@@ -1,0 +1,77 @@
+
+:root{font-family:Arial,Helvetica,sans-serif;color:#17233a;background:#f4f6fb;font-synthesis:none}
+*{box-sizing:border-box}body.TAMS-app{margin:0;background:#f4f6fb;color:#17233a;font-size:14px;line-height:1.45}
+.TAMS-sidebar{position:fixed;inset:0 auto 0 0;width:230px;background:#18283f;color:white;padding:24px 14px;overflow-y:auto;z-index:10}
+.TAMS-sidebar__brand{font-size:24px;font-weight:800;padding:4px 12px 25px;letter-spacing:.3px}
+.TAMS-sidebar__nav ul{list-style:none;padding:0;margin:0}.TAMS-sidebar__item{margin:3px 0}
+.TAMS-sidebar__link{display:block;text-decoration:none;color:#dbe5f5;border-radius:7px;padding:10px 12px;font-weight:500}
+.TAMS-sidebar__link:hover,.TAMS-sidebar__link[aria-current=page]{background:#344d76;color:#fff}
+.TAMS-sidebar__section-title{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#a9bad0;margin:25px 12px 8px}
+.TAMS-layout{margin-left:230px;min-width:0;min-height:100vh}
+.TAMS-header{display:flex;justify-content:space-between;align-items:center;gap:15px;background:#fff;border-bottom:1px solid #e2e8f0;padding:17px 28px}
+.TAMS-header__page-name{font-size:17px;font-weight:700}.TAMS-header__actions{display:flex;gap:20px}
+.TAMS-header__actions a{color:#335dd5;text-decoration:none;font-weight:600}
+.TAMS-main{padding:28px;max-width:1600px;margin:auto;min-width:0}
+.TAMS-page-heading__title{font-size:26px;letter-spacing:-.03em;margin:0 0 4px}.TAMS-page-heading__description{margin:0;color:#64748b}
+.TAMS-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 1px 3px #152b4a0b}
+.TAMS-button{border:1px solid #cbd5e1;background:#fff;color:#17233a;border-radius:7px;padding:9px 13px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
+.TAMS-button--primary{background:#3c63ed;border-color:#3c63ed;color:#fff}.TAMS-button--secondary{background:#fff}
+.TAMS-button:hover{filter:brightness(.97)}.TAMS-button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.TAMS-alert{padding:12px;margin-bottom:12px;border-radius:7px;background:#eff6ff}.TAMS-alert--error{background:#fee2e2}
+@media(max-width:800px){.TAMS-sidebar{position:static;width:auto;padding:12px}.TAMS-sidebar__brand{padding:4px 8px}.TAMS-sidebar__nav{display:none}.TAMS-layout{margin-left:0}.TAMS-header{padding:13px 16px}.TAMS-main{padding:14px}}
+/* Style the week controls, hour totals, calendar grid, and entry form. */
+.time-tracking__heading{margin-bottom:20px}
+.time-tracking__calendar-card{padding:0;overflow:hidden}
+.time-tracking__toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:18px}
+.time-tracking__employee{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.time-tracking__week-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.time-tracking__week-controls #week-label{min-width:155px;text-align:center;font-size:13px}
+.time-tracking__nav-button{padding:7px 13px;font-size:20px}
+.time-tracking__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 18px 18px}
+.time-tracking__stat{border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;padding:14px;display:flex;flex-direction:column;gap:6px}
+.time-tracking__stat span,.time-tracking__stat small{font-size:12px;color:#64748b}
+.time-tracking__stat strong{font-size:23px;color:#0f172a}
+.time-tracking__calendar-scroll{overflow-x:auto;border-top:1px solid #e2e8f0}
+.time-tracking__calendar{min-width:790px}
+.time-tracking__calendar-header,.time-tracking__calendar-body{display:grid;grid-template-columns:65px repeat(7,minmax(0,1fr))}
+.time-tracking__calendar-header{border-bottom:1px solid #e2e8f0}
+.time-tracking__calendar-header>div{border-right:1px solid #e2e8f0;text-align:center;padding:12px 4px}
+.time-tracking__day-heading{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.time-tracking__day-heading small{color:#64748b;font-size:10px}
+.time-tracking__day-heading.is-today{background:#eff6ff}
+.time-tracking__calendar-body{height:600px}
+.time-tracking__hour-axis{position:relative;border-right:1px solid #e2e8f0}
+.time-tracking__hour-axis span{position:absolute;right:8px;transform:translateY(-50%);color:#64748b;font-size:10px}
+.time-tracking__day-column{position:relative;border-right:1px solid #e2e8f0;background-image:linear-gradient(to bottom,#e2e8f0 1px,transparent 1px);background-size:100% 50px}
+.time-tracking__day-column.is-today{background-color:#f8fbff}
+.time-tracking__entry{position:absolute;left:3px;right:3px;width:calc(100% - 6px);border-radius:5px;border:1px solid transparent;padding:5px;text-align:left;overflow:hidden;cursor:pointer;font-size:10px;line-height:1.35}
+.time-tracking__entry strong{display:block;margin-top:4px;overflow-wrap:anywhere}
+.time-tracking__entry--work{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+.time-tracking__entry--break{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.time-tracking__entry--meeting{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+.time-tracking__entry--administrative{background:#dcfce7;color:#166534;border-color:#86efac}
+.time-tracking__day-add{position:absolute;bottom:7px;right:7px;width:25px;height:25px;border-radius:50%;border:1px solid #cbd5e1;background:white;cursor:pointer}
+.time-tracking__legend{display:flex;gap:18px;flex-wrap:wrap;padding:14px 18px;font-size:12px;color:#64748b}
+.time-tracking__swatch{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.time-tracking__swatch--work{background:#93c5fd}.time-tracking__swatch--break{background:#fcd34d}.time-tracking__swatch--meeting{background:#c4b5fd}.time-tracking__swatch--administrative{background:#86efac}
+.time-tracking__disclaimer{font-size:12px;color:#64748b;margin-top:14px}
+.time-tracking__dialog{width:min(440px,calc(100vw - 30px));max-height:90vh;border:1px solid #e2e8f0;border-radius:12px;padding:24px;box-shadow:0 20px 60px #0003;color:#0f172a;background:white}
+.time-tracking__dialog::backdrop{background:#0008}
+.time-tracking__dialog-header{display:flex;justify-content:space-between;align-items:center}
+.time-tracking__dialog-header h2{font-size:20px;margin:0}
+.time-tracking__close{font-size:25px;background:none;border:0;cursor:pointer}
+.time-tracking__dialog p{font-size:13px;color:#64748b}
+.time-tracking__dialog label{display:flex;flex-direction:column;gap:6px;margin-top:15px;font-size:13px;font-weight:600}
+.time-tracking__dialog input,.time-tracking__dialog select{border:1px solid #cbd5e1;border-radius:6px;padding:10px;width:100%;font:inherit}
+.time-tracking__time-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.time-tracking__dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:22px}
+.time-tracking__delete{color:#b91c1c}
+.time-tracking__dialog .time-tracking__error{color:#b91c1c}
+@media(max-width:700px){.time-tracking__stats{gap:6px;padding:0 10px 12px}.time-tracking__stat{padding:9px}.time-tracking__stat strong{font-size:18px}.time-tracking__toolbar{padding:12px}}
+
+/* Prevent inherited generic TAMS table/button rules from breaking the calendar grid. */
+.page-time-tracking .time-tracking__calendar-header,.page-time-tracking .time-tracking__calendar-body{display:grid!important;grid-template-columns:65px repeat(7,minmax(0,1fr))!important}
+.page-time-tracking .time-tracking__day-column{min-width:0;position:relative!important}
+.page-time-tracking .time-tracking__entry{position:absolute!important;display:block!important;white-space:normal!important}
+.page-time-tracking .time-tracking__calendar-scroll{width:100%;max-width:100%;overflow-x:auto}
+.page-time-tracking .time-tracking__calendar-card{min-width:0}

@@ -1,4 +1,4 @@
-// TAMS basic validation handlers. No libraries or global shared dependency.
+	// Check form fields as users edit them and again before submission.
 function handleFieldChange(event) {
     validateField(event.target);
 }
@@ -79,8 +79,8 @@ function handleFormSubmit(event) {
         }
     }
 
-    // Standalone HTML demo: do not POST to a missing backend.
-    // Remove this demo block once Django form actions are connected.
+        // Stop the form from submitting if it has no action URL.
+        
     if (!form.getAttribute("action")) {
         event.preventDefault();
         console.log("TAMS: validation passed (demo only)");
