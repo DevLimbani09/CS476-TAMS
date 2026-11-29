@@ -1,16 +1,15 @@
 from decimal import Decimal
 
-# Example values — replace with the approved TAMS policy.
 LEAVE_POLICY = {
-    "vacation": {
+    "Vacation": {
         "initial_hours": Decimal("40.00"),
         "weekly_hours": Decimal("1.54"),
     },
-    "sick": {
+    "Sick": {
         "initial_hours": Decimal("16.00"),
         "weekly_hours": Decimal("0.77"),
     },
-    "personal": {
+    "Personal": {
         "initial_hours": Decimal("8.00"),
         "weekly_hours": Decimal("0.00"),
     },
