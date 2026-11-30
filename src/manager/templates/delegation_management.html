@@ -169,8 +169,8 @@
 
                 {% for manager in eligible_managers %}
                 <option value="{{ manager.employee_id }}">
-                  {{ manager.first_name }} {{ manager.last_name }} ({{
-                  manager.email }})
+                  {{ manager.first_name }} {{ manager.last_name }}
+                  ({{manager.email }})
                 </option>
                 {% endfor %}
               </select>
@@ -283,8 +283,8 @@
               {% for delegation in delegations %}
               <tr>
                 <td>
-                  {{ delegation.delegate.first_name }} {{
-                  delegation.delegate.last_name }}
+                  {{ delegation.delegate.first_name }}
+                  {{delegation.delegate.last_name }}
                   <br />
                   <small>{{ delegation.delegate.email }}</small>
                 </td>
