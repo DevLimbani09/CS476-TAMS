@@ -23,7 +23,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
+# Static files configuration for Render
 
+STATIC_URL = "/static/"
+
+# Directory used by collectstatic
+STATIC_ROOT = BASE_DIR / "staticfiles"
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = "django-insecure-(3(3#@cy%qbuel50qvagpd!fcif@1#5fzvx)0g771($wea@!t0"
 
@@ -59,6 +64,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
